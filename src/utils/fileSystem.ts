@@ -1,6 +1,6 @@
 import type { Track } from '../types';
 
-export const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.flac', '.wav', '.ogg', '.m4a', '.aac'];
+export const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.flac', '.wav', '.ogg', '.m4a', '.aac', '.opus'];
 
 export async function scanDirectory(directoryHandle: FileSystemDirectoryHandle): Promise<Track[]> {
   const tracks: Map<string, Partial<Track>> = new Map();
