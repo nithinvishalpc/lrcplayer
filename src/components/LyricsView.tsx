@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { usePlayerStore } from '../store/usePlayerStore';
 import { readLRC } from '../utils/lrc';
 import type { LyricLine } from '../utils/lrc';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -51,10 +51,33 @@ const LyricsView = () => {
   if (!currentTrack || lyrics.length === 0) return null;
 
   return (
-    <div className="h-full w-full flex flex-col items-center pointer-events-auto">
+    <div className="h-full w-full flex flex-col items-center pointer-events-auto relative">
+      {/* Blurred Background Art */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentTrack.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+            className="absolute inset-0"
+          >
+            {currentTrack.cover && (
+              <img
+                src={currentTrack.cover}
+                alt=""
+                className="w-full h-full object-cover blur-[100px] scale-110 opacity-60"
+              />
+            )}
+            <div className="absolute inset-0 bg-black/40" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
       <div 
         ref={containerRef}
-        className="w-full h-full overflow-y-auto no-scrollbar py-[40vh] px-8 flex flex-col gap-8 scroll-smooth"
+        className="w-full h-full overflow-y-auto no-scrollbar py-[40vh] px-8 flex flex-col gap-8 scroll-smooth z-10"
       >
         {lyrics.map((line, i) => (
           <motion.p
