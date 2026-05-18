@@ -66,17 +66,23 @@ const TrackList = () => {
                 />
               </div>
 
-              <div className="flex-1 ml-4 flex items-center gap-4">
-                <img 
-                  src={track.cover || 'https://via.placeholder.com/40'} 
-                  className="w-10 h-10 rounded shadow" 
-                  alt="" 
-                />
-                <div className="flex flex-col">
-                  <span className={cn("text-white font-medium", isSelected && "text-theme-accent")}>
+              <div className="flex-1 ml-4 flex items-center gap-4 min-w-0">
+                {track.cover ? (
+                  <img 
+                    src={track.cover} 
+                    className="w-10 h-10 rounded shadow object-cover flex-shrink-0" 
+                    alt="" 
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded shadow bg-theme-surface flex items-center justify-center text-sm font-bold text-theme-accent border border-white/10 flex-shrink-0">
+                    {track.name.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="flex flex-col min-w-0">
+                  <span className={cn("text-white font-medium truncate", isSelected && "text-theme-accent")}>
                     {track.name}
                   </span>
-                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
+                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors truncate">
                     {track.artist}
                   </span>
                 </div>

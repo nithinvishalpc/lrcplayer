@@ -60,14 +60,20 @@ const PlayerBar: React.FC<PlayerBarProps> = ({ onSeek }) => {
       <div className="flex items-center gap-4 w-1/3">
         {currentTrack && (
           <>
-            <img 
-              src={currentTrack.cover || 'https://via.placeholder.com/56'} 
-              alt={currentTrack.name}
-              className="w-14 h-14 rounded shadow-lg"
-            />
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold hover:underline cursor-pointer">{currentTrack.name}</span>
-              <span className="text-xs text-gray-400 hover:underline cursor-pointer">{currentTrack.artist}</span>
+            {currentTrack.cover ? (
+              <img 
+                src={currentTrack.cover} 
+                alt={currentTrack.name}
+                className="w-14 h-14 rounded shadow-lg object-cover"
+              />
+            ) : (
+              <div className="w-14 h-14 rounded shadow-lg bg-theme-surface flex items-center justify-center text-xl font-bold text-theme-accent border border-white/10">
+                {currentTrack.name.charAt(0).toUpperCase()}
+              </div>
+            )}
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm font-semibold hover:underline cursor-pointer truncate">{currentTrack.name}</span>
+              <span className="text-xs text-gray-400 hover:underline cursor-pointer truncate">{currentTrack.artist}</span>
             </div>
           </>
         )}
